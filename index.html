@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Todo List - Yusup</title>
 
     <!-- CSS External -->
     <link rel="stylesheet" href="css\style.css">
 
+    <!-- Tailwind CSS CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 </head>
 
@@ -15,12 +17,37 @@
 
     <!-- Website -->
     <header>
-        <h1>ToDo List</h1>
+        <h1 class="text-4xl font-bold">ToDo List</h1>
     </header>
     
-
     <!-- Main Content, ToDo List Form, List ToDo -->
-    <main></main>
+    <main>
+        <form>
+            <input type="text" id="task-input" placeholder="Add a new task" class="border p-2 rounded">
+            <input type="date" id="due-date-input" placeholder="Add a new task" class="border p-2 rounded">
+            <button type="button" onclick="validateForm();" class="bg-blue-500 text-white p-2 rounded">Add</button>
+        </form>
+
+        <!-- Action Button -->
+        <section>
+            <button class="bg-green-500 text-white p-2 rounded">Filter</button>
+            <button onclick="deleteAll()" class="bg-red-500 text-white p-2 rounded">Delete All</button>
+        </section>
+
+        <section>
+            <header>
+                <h2 class="text-2xl font-semibold">Task</h2>
+            </header>
+
+            <!-- List of Task -->
+            <ul class="my-4" id="task-list">
+                <li class="border-b py-2">Task 1</li>
+                <li class="border-b py-2">Task 2</li>
+                <li class="border-b py-2">Task 3</li>
+            </ul>
+        </section>
+ 
+    </main>
 
     <footer>
         <span>&copy; 2025 Yusup, All rights reserved.</span>
